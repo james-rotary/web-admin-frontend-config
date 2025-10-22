@@ -11,7 +11,7 @@ spec:
     path: overlays/dev
   destination:
     server: https://kubernetes.default.svc
-    namespace: web-admin-frontend
+    namespace: web-admin
   syncPolicy:
     automated:
       prune: true
