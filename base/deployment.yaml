@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-admin-frontend
+  namespace: web-admin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-admin-frontend
+  template:
+    metadata:
+      labels:
+        app: web-admin-frontend
+    spec:
+      containers:
+        - name: app
+          image: web-admin-frontend:PLACEHOLDER
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4173 # If using Vite preview or adapt for prod image server
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 4173
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 4173
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 30m
+              memory: 64Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi

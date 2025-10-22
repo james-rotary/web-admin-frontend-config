@@ -1,0 +1,16 @@
+resources:
+  - ../../base
+images:
+  - name: web-admin-frontend
+    newTag: dev
+patches:
+  - target:
+      kind: Deployment
+      name: web-admin-frontend
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: web-admin-frontend
+      spec:
+        replicas: 1
